@@ -1,0 +1,19 @@
+services:
+  mysql:
+    image: bitnami/mysql:latest
+    container_name: java_jpa_mysql
+    hostname: java_jpa_mysql.local
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: mydb_java_jpa
+      MYSQL_ALLOW_EMPTY_PASSWORD: no
+      # mysql_native_password
+
+    ports:
+      - 3306:3306
+    networks:
+      - java_jpa_network
+
+networks:
+  java_jpa_network:
+    driver: bridge
